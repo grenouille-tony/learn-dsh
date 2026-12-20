@@ -30,7 +30,6 @@ const repoRoot = [
   process.env.DSH_SOURCE,
   resolve(projectRoot, '../deepseek-harness'),
   resolve(projectRoot, '../deepseek-harness-dsh-v0.2.2-rc.5'),
-  'D:/dsharness/deepseek-harness-dsh-v0.2.2-rc.5',
 ].find((candidate) => typeof candidate === 'string' && candidate !== '' && existsSync(join(candidate, 'packages')))
 if (repoRoot === undefined) {
   console.error('找不到 DSH 源码检出。请 clone https://github.com/deepseek-ai/deepseek-harness 并检出 v0.2.2-rc.5，')
