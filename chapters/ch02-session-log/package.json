@@ -1,0 +1,12 @@
+{
+  "name": "ch02-session-log",
+  "private": true,
+  "type": "module",
+  "description": "第 2 章：事件日志驱动的 agent（恢复 / 回放 / 修复）",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run",
+    "mock": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run --mock",
+    "list": "node src/main.ts list",
+    "crash": "node src/main.ts simulate-crash"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ch08-longrun",
+  "private": true,
+  "type": "module",
+  "description": "第 8 章：长时与自驱动（目标 / 定时 / 记忆）",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run",
+    "mock": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run --mock",
+    "longrun": "node src/main.ts longrun",
+    "list": "node src/main.ts list"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ch06-multi-agent",
+  "private": true,
+  "type": "module",
+  "description": "第 6 章：并发与多智能体（有界并发 / 后台任务 / 子代理 / 工作流）",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run",
+    "mock": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run --mock",
+    "multi-demo": "node src/main.ts multi-demo",
+    "capabilities": "node src/main.ts capabilities",
+    "list": "node src/main.ts list"
+  }
+}

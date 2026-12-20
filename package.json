@@ -1,0 +1,32 @@
+{
+  "name": "learn-dsh",
+  "private": true,
+  "type": "module",
+  "description": "从零开始学习 DSH（DeepSeek Harness）：每章一份学习文档 + 一份可运行代码快照",
+  "scripts": {
+    "ch01": "node --env-file-if-exists=.env chapters/ch01-min-loop/src/main.ts",
+    "ch01:mock": "node --env-file-if-exists=.env chapters/ch01-min-loop/src/main.ts --mock",
+    "ch02": "node --env-file-if-exists=.env chapters/ch02-session-log/src/main.ts run",
+    "ch02:mock": "node --env-file-if-exists=.env chapters/ch02-session-log/src/main.ts run --mock",
+    "ch03": "node --env-file-if-exists=.env chapters/ch03-tool-pipeline/src/main.ts run",
+    "ch03:mock": "node --env-file-if-exists=.env chapters/ch03-tool-pipeline/src/main.ts run --mock",
+    "ch03:demo": "node --env-file-if-exists=.env chapters/ch03-tool-pipeline/src/main.ts demo",
+    "ch04": "node --env-file-if-exists=.env chapters/ch04-context/src/main.ts run",
+    "ch04:mock": "node --env-file-if-exists=.env chapters/ch04-context/src/main.ts run --mock",
+    "ch04:prompt": "node --env-file-if-exists=.env chapters/ch04-context/src/main.ts prompt",
+    "ch05": "node --env-file-if-exists=.env chapters/ch05-extensibility/src/main.ts run",
+    "ch05:mock": "node --env-file-if-exists=.env chapters/ch05-extensibility/src/main.ts run --mock",
+    "ch05:cap": "node --env-file-if-exists=.env chapters/ch05-extensibility/src/main.ts capabilities",
+    "ch05:demo": "node --env-file-if-exists=.env chapters/ch05-extensibility/src/main.ts ext-demo",
+    "ch06": "node --env-file-if-exists=.env chapters/ch06-multi-agent/src/main.ts run",
+    "ch06:mock": "node --env-file-if-exists=.env chapters/ch06-multi-agent/src/main.ts run --mock",
+    "ch06:demo": "node --env-file-if-exists=.env chapters/ch06-multi-agent/src/main.ts multi-demo",
+    "ch07": "node --env-file-if-exists=.env chapters/ch07-web/src/main.ts run",
+    "ch07:mock": "node --env-file-if-exists=.env chapters/ch07-web/src/main.ts run --mock",
+    "ch07:serve": "node --env-file-if-exists=.env chapters/ch07-web/src/main.ts serve 3131 --mock",
+    "ch07:project": "node --env-file-if-exists=.env chapters/ch07-web/src/main.ts project",
+    "ch08": "node --env-file-if-exists=.env chapters/ch08-longrun/src/main.ts run",
+    "ch08:mock": "node --env-file-if-exists=.env chapters/ch08-longrun/src/main.ts run --mock",
+    "ch08:longrun": "node --env-file-if-exists=.env chapters/ch08-longrun/src/main.ts longrun"
+  }
+}

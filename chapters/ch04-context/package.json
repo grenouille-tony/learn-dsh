@@ -1,0 +1,14 @@
+{
+  "name": "ch04-context",
+  "private": true,
+  "type": "module",
+  "description": "第 4 章：上下文工程与压缩（分段提示词 / 运行时上下文 / surface replace）",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run",
+    "mock": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run --mock",
+    "prompt": "node src/main.ts prompt",
+    "compact-demo": "node src/main.ts run --mock --max-context=2000 --keep-tail=3",
+    "list": "node src/main.ts list",
+    "crash": "node src/main.ts simulate-crash"
+  }
+}

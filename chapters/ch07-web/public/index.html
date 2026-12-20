@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>learn-dsh · ch07</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 0; display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+  header { padding: 10px 16px; border-bottom: 1px solid #8884; display: flex; gap: 12px; align-items: baseline; }
+  header b { font-size: 15px; }
+  #status { opacity: .7; font-size: 12px; }
+  main { overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .m { max-width: 72ch; padding: 8px 12px; border-radius: 10px; white-space: pre-wrap; word-break: break-word; }
+  .user { align-self: flex-end; background: #2563eb22; border: 1px solid #2563eb55; }
+  .assistant { align-self: flex-start; background: #8881; }
+  .tool { align-self: flex-start; font-family: ui-monospace, monospace; font-size: 12px; background: #8881; border-left: 3px solid #16a34a; }
+  .tool.error { border-left-color: #dc2626; }
+  .notice { align-self: center; font-size: 12px; opacity: .65; }
+  .compaction { align-self: center; font-size: 12px; color: #a16207; }
+  footer { padding: 12px 16px; border-top: 1px solid #8884; display: flex; gap: 8px; }
+  input { flex: 1; padding: 8px 10px; font: inherit; }
+  button { padding: 8px 14px; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<header><b>learn-dsh · 第 7 章</b><span id="status">连接中…</span></header>
+<main id="feed"></main>
+<footer>
+  <input id="task" placeholder="输入任务，回车提交（例如：读一下 f1.md 并统计“背景”出现次数）" />
+  <button id="send">发送</button>
+</footer>
+<script>
+  const feed = document.getElementById('feed')
+  const status = document.getElementById('status')
+  const task = document.getElementById('task')
+
+  function el(kind, text) {
+    const node = document.createElement('div')
+    node.className = 'm ' + kind
+    node.textContent = text
+    feed.appendChild(node)
+    return node
+  }
+
+  // 服务端投影是唯一数据源：客户端只渲染，不解释事件。
+  async function refresh() {
+    const view = await (await fetch('/api/state')).json()
+    feed.replaceChildren()
+    for (const item of view.items) {
+      if (item.kind === 'message') {
+        const text = item.role === 'tool' ? `[${item.tool}${item.isError ? ' · 失败' : ''}]\n${item.text}` : item.text
+        el(item.role + (item.isError ? ' error' : ''), text)
+      } else if (item.kind === 'notice') {
+        el('notice', item.text)
+      } else {
+        el('compaction', `✂ 压缩：遮蔽了 ${item.shadowed} 个节点`)
+      }
+    }
+    const s = view.status
+    status.textContent = `${s.state}${s.turn ? ` · turn ${s.turn}` : ''}${s.step ? ` · step ${s.step}` : ''}` +
+      ` · ${view.counts.nodes} 节点 / ${view.counts.messages} 消息` + (s.endedWith ? ` · 结束: ${s.endedWith}` : '')
+    feed.scrollTop = feed.scrollHeight
+  }
+
+  async function send() {
+    const text = task.value.trim()
+    if (!text) return
+    task.value = ''
+    await fetch('/api/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ task: text }) })
+  }
+
+  document.getElementById('send').onclick = send
+  task.addEventListener('keydown', (e) => { if (e.key === 'Enter') send() })
+
+  // 推事件、拉投影：收到任意新事件就重新拉一次 state（够用且不会漂移）。
+  const stream = new EventSource('/api/events')
+  stream.addEventListener('session-event', () => { refresh() })
+  stream.onopen = () => { status.textContent = '已连接'; refresh() }
+  refresh()
+</script>
+</body>
+</html>

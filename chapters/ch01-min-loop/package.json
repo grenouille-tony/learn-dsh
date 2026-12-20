@@ -1,0 +1,10 @@
+{
+  "name": "ch01-min-loop",
+  "private": true,
+  "type": "module",
+  "description": "第 1 章：最小 agent 循环（read_file + run_cmd）",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts",
+    "mock": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts --mock"
+  }
+}

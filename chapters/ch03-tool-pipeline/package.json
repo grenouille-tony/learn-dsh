@@ -1,0 +1,13 @@
+{
+  "name": "ch03-tool-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "第 3 章：工具流水线与安全边界（校验 / 沙箱 / 审批 / 超时 / 落盘）",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run",
+    "mock": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run --mock",
+    "demo": "node src/main.ts demo",
+    "list": "node src/main.ts list",
+    "crash": "node src/main.ts simulate-crash"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ch05-extensibility",
+  "private": true,
+  "type": "module",
+  "description": "第 5 章：可扩展性（注册表 / 插件 / 技能 / MCP）",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run",
+    "mock": "node --env-file-if-exists=../../.env --env-file-if-exists=.env src/main.ts run --mock",
+    "capabilities": "node src/main.ts capabilities",
+    "ext-demo": "node src/main.ts ext-demo",
+    "prompt": "node src/main.ts prompt",
+    "list": "node src/main.ts list"
+  }
+}

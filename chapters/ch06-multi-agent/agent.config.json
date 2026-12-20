@@ -1,0 +1,6 @@
+{
+  "provider": "deepseek",
+  "plugins": ["word-count", "secret-guard"],
+  "skillsDirs": ["skills"],
+  "mcpServers": [{ "name": "sample", "transport": "memory" }]
+}
